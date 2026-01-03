@@ -15,7 +15,8 @@ build: dependencies
 dev: build
 	@API_ENV=$(CONFIG_DIR)/dev.yml $(AIR) \
 		--build.cmd "make build" \
-		--build.bin "$(BUILD_DIR)/apiserver"
+		--build.bin "$(BUILD_DIR)/apiserver" \
+		--build.include_ext go,xml
 
 .PHONY: prod
 prod: build

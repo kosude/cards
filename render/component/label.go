@@ -36,9 +36,6 @@ func NewLabel(text string, class LabelClass) *Label {
 	return &Label{
 		text:  text,
 		class: class,
-
-		posX: 0,
-		posY: 0,
 	}
 }
 
@@ -51,13 +48,14 @@ type labelRenderData struct {
 }
 
 // Render the label as an SVG partial
-func (l *Label) RenderSVG(colours style.Colours) (string, error) {
+func (l *Label) RenderSVG(colours style.Colours, lytCfg style.LayoutCfg) (string, error) {
 	// label template data
 	data := labelRenderData{
 		Data: render.Data{
 			Colours: colours,
-			PosX:    l.posX,
-			PosY:    l.posY,
+
+			PosX: l.posX,
+			PosY: l.posY,
 		},
 		Text:  l.text,
 		Class: l.class,
@@ -83,12 +81,6 @@ func (l *Label) Height() float32 {
 	return 24
 }
 
-// Set the label's position
-func (l *Label) SetPosition(x float32, y float32) {
-	l.posX = x
-	l.posY = y
-}
-
 // Get the label's X position
 func (l *Label) PosX() float32 {
 	return l.posX
@@ -97,4 +89,15 @@ func (l *Label) PosX() float32 {
 // Get the label's Y position
 func (l *Label) PosY() float32 {
 	return l.posY
+}
+
+// Set the label's position
+func (l *Label) SetPosition(x float32, y float32) {
+	l.posX = x
+	l.posY = y
+}
+
+// Set the label's dimensions
+func (l *Label) SetSize(w float32, h float32) {
+
 }

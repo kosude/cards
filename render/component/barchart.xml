@@ -1,0 +1,10 @@
+<g transform="translate({{ .PosX }}, {{ .PosY }})">
+    <g>
+        <rect x="0"
+              y="0"
+              rx="{{ .LayoutCfg.BorderRadius }}"
+              width="{{ .Width }}"
+              height="16"
+              fill="{{ .Colours.CardStroke.Hex }}"/>
+    </g>
+</g>

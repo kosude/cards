@@ -73,7 +73,7 @@ func (c *Card) RenderSVG() (string, error) {
 	// collect partial renders from each toplevel component
 	for _, comp := range c.components {
 		// attempt to render this component
-		str, err := comp.RenderSVG(c.colours)
+		str, err := comp.RenderSVG(c.colours, c.layoutCfg)
 		if err != nil {
 			return "", err
 		}
